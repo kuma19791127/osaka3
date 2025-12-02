@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不要なスーツケース処分 | 無料・簡単おまかせ回収サービス</title>
+
+    <style>
+        /*
+         * 基本的なリセットとフォント設定
+         */
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4; 
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* キーカラー定義 */
+        :root {
+            --primary-color: #4CAF50;
+            --accent-color: #FF6347;
+            --key-mint: #80c0b0;
+        }
+
+        /*
+         * セクション共通スタイル
+         */
+        section {
+            padding: 40px 5%;
+            margin-bottom: 30px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /*
+         * I. 導入（ファーストビュー）
+         */
+        .fv {
+            background-color: var(--key-mint);
+            color: #fff;
+            padding: 60px 5% 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-visual {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+        }
+
+        .main-catch {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .sub-catch {
+            font-size: 1.2em;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        /* CTAボタン */
+        .cta-button {
+            display: block;
+            width: 90%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            padding: 15px 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #e55333;
+        }
+
+        /*
+         * II. ユーザーの抱える問題と共感
+         */
+        .problem-section h2 {
+            color: var(--primary-color);
+        }
+
+        .problem-list {
+            list-style: none;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .problem-list li {
+            background: #fff3f3;
+            border-left: 5px solid var(--accent-color);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        /*
+         * III. 解決策の提示（サービスのメリット）
+         */
+        .solution-section {
+            background-color: #f9f9f9;
+        }
+
+        .merit-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .merit-item {
+            flex: 1 1 300px; 
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .merit-item h3 {
+            color: var(--primary-color);
+            font-size: 1.3em;
+        }
+
+        /*
+         * V. 申し込みフロー
+         */
+        .flow-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flow-list li {
+            position: relative;
+            padding: 20px 0 20px 80px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .flow-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background-color: var(--key-mint);
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+
+        /*
+         * IV. Googleフォームの埋め込み
+         */
+        .form-section {
+            background-color: #e8f5e9;
+            border-top: 5px solid var(--primary-color);
+            padding-bottom: 60px;
+        }
+        
+        .google-form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .google-form-wrapper iframe {
+            width: 100%;
+            border: none;
+            height: 100vh;
+            min-height: 800px;
+        }
+
+        /*
+         * フッター
+         */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        /*
+         * レスポンシブ対応
+         */
+        @media (max-width: 768px) {
+            .main-catch {
+                font-size: 1.5em;
+            }
+
+            .merit-list {
+                flex-direction: column;
+            }
+
+            .merit-item {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>不要なスーツケース処分サービス</h1>
+    </header>
+
+    <section class="fv">
+        <div class="fv-content">
+            <img src="download.jpg" alt="ひどく破損したスーツケースの画像" class="main-visual">
+
+            <h2 class="main-catch">そのボロボロのスーツケース、まだ玄関に置いていませんか？</h2>
+            <p class="sub-catch">破れていても、割れていても、キャスターが壊れていてもOK！<br>
+                <strong>すぐに・カンタンに・手間なく処分できます！</strong></p>
+
+            <a href="#form-section" class="cta-button primary-cta">
+                <strong>【今すぐスピード処分(10USD)を申し込む】</strong>
+            </a>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <h2>スーツケースの処分、こんなことで困っていませんか？</h2>
+        <ul class="problem-list">
+            <li>自治体で<strong>粗大ごみ</strong>として出すのが面倒くさい</li>
+            <li>指定の場所まで運ぶのが<strong>重くて大変</strong></li>
+            <li><strong>処分費用</strong>が高くつきそうで不安</li>
+            <li><strong>旅行のシール</strong>や<strong>名札</strong>など、<strong>個人情報</strong>が残っている</li>
+            <li>壊れているから<strong>リサイクルショップ</strong>でも引き取ってもらえなかった</li>
+        </ul>
+    </section>
+
+    <section class="solution-section">
+        <h2>当社の「おまかせ処分サービス」ならすべて解決！</h2>
+        <div class="merit-list">
+            <div class="merit-item">
+                <h3>📦 運搬の手間いらず</h3>
+                <p>玄関先や指定場所から回収。重い荷物を運ぶ必要なし！</p>
+            </div>
+            <div class="merit-item">
+                <h3>💰 費用は10USD</h3>
+                <p>処分・リサイクルは**無料**！費用は一切かかりません。</p>
+            </div>
+            <div class="merit-item">
+                <h3>🔒 個人の手間いらず</h3>
+                <p>残された**個人情報**は**専門スタッフが責任を持って完全に抹消**します。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="flow-section">
+        <h2>処分までのたった3ステップ</h2>
+        <ol class="flow-list">
+            <li>
+                <h3>1. 💻 お申込み</h3>
+                <p>以下のフォームに必要事項を入力し、個人情報と処分に同意して送信してください。</p>
+            </li>
+            <li>
+                <h3>2. 📞 確認連絡</h3>
+                <p>当社から回収日時についてご連絡いたします。</p>
+            </li>
+            <li>
+                <h3>3. 🗑️ 回収完了</h3>
+                <p>ご指定の場所から回収。これで処分完了です！</p>
+            </li>
+        </ol>
+    </section>
+
+    <section id="form-section" class="form-section">
+        <h2>【お申し込みフォーム】</h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 20px;">
+            以下のGoogleフォームに必要事項を入力し、送信してください。
+        </p>
+
+        <div class="google-form-wrapper">
+            <a href="https://forms.gle/v4qjvMKWrLxxvnZ99" target="_blank" class="cta-button primary-cta" style="margin: 0 auto;">
+                <strong>フォームを開いて申し込む (別ウィンドウ)</strong>
+            </a>
+            </div>
+
+    <footer class="footer">
+        <p>&copy; [non-logi株式会社] All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
